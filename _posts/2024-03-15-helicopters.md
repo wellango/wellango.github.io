@@ -41,7 +41,7 @@ Using the FAA database, I compiled a list of helicopters and filtered it to incl
 
 Here is a chart on one of the busiest days in the data, October 1st, 2021, where the different lines are different helicopters (the chart is interactive and can be zoomed in and out):
 
-<iframe src="https://wellango.github.io/images/helicopters-in-nyc/mapbox_trace_all_2021_10_01.html" title="Helicopters over Manhattan" width="950" height="680" style="border: none;"></iframe> 
+<iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_all_2021_10_01.html" title="Helicopters over Manhattan" width="950" height="680" style="border: none;"></iframe> 
 
 While I tried to gauge the frequency of helicopter trips over Manhattan using the available data, the analysis lacked significance because of the limited temporal scope of the data. As a single day’s worth of data is not representative of what happened over the whole month.
 
@@ -63,10 +63,10 @@ In April 2022, FlyNYON helicopters departing from Linden had largely stopped fly
 
 <div style="width:985px;">
   <div style="float:left;">
-    <iframe width="490px" height="680px" src="https://wellango.github.io/images/helicopters-in-nyc/mapbox_trace_all_2022_4_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
+    <iframe loading="lazy" width="490px" height="680px" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_4_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
   </div>
   <div style="float:right;">
-<iframe width="490px" height="680px" src="https://wellango.github.io/images/helicopters-in-nyc/mapbox_trace_all_2022_5_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
+<iframe loading="lazy" width="490px" height="680px" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_5_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
   </div>
   <div style="clear:both;"></div>
 </div>
@@ -77,17 +77,17 @@ Since November 2022, Central park helicopter tours have changed their route. Aft
 
 <div style="width:985px;">
   <div style="float:left;">
-    <iframe width="490px" height="680px" src="https://wellango.github.io/images/helicopters-in-nyc/mapbox_trace_all_2022_9_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
+    <iframe loading="lazy" width="490px" height="680px" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_9_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
   </div>
   <div style="float:right;">
-<iframe width="490px" height="680px" src="https://wellango.github.io/images/helicopters-in-nyc/mapbox_trace_all_2022_11_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
+<iframe loading="lazy" width="490px" height="680px" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_11_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
   </div>
   <div style="clear:both;"></div>
 </div>
 
 These routes appear to be long-lasting, as evidence by the FlyNYON helicopter trajectories on Dec 1st of 2023:
 
-<iframe src="https://wellango.github.io/images/helicopters-in-nyc/mapbox_trace_nyon_2023_12_01.html" title="Helicopters over Manhattan" width="950" height="680" style="border: none;"></iframe> 
+<iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_nyon_2023_12_01.html" title="Helicopters over Manhattan" width="950" height="680" style="border: none;"></iframe> 
 
 Since this route causes each helicopter to go over UWS twice per trip, this could lead to doubling of helicopter noise complaints. We can see this in the 311 complaints data where the number of complaints from the Upper West Side has more than doubled in 2023 compared to 2022.
 
