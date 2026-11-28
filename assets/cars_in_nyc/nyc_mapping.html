@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car ownership in NYC</title>
+<style>
+  :root { --text: #444; --muted: #777; --border: #e5e5e5; --bg: #fff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  #wrap { max-width: 830px; padding: 8px; }
+  h1 { font-size: 14px; font-weight: bold; margin: 0 0 6px; }
+  #row { display: flex; gap: 8px; align-items: stretch; }
+  #mapbox { position: relative; flex: 1 1 auto; border: 1px solid var(--border); min-width: 0; }
+  #map { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
+  #map.dragging { cursor: grabbing; }
+  #map path.t { stroke: #000; stroke-width: 0.25; vector-effect: non-scaling-stroke; }
+  #map path.t:hover { stroke-width: 1.5; }
+  #map path.s { fill: none; stroke: red; stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+  #legend { flex: 0 0 62px; }
+  #legend text { font-size: 11px; fill: var(--text); }
+  #controls { margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  label { font-size: 14px; display: block; margin-bottom: 4px; }
+  select { font-size: 14px; padding: 6px 8px; min-width: 260px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #222; }
+  button { font-size: 13px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #222; cursor: pointer; }
+  #hint { font-size: 12px; color: var(--muted); }
+  #tip { position: absolute; pointer-events: none; display: none; background: #fff; border: 1px solid #ccc;
+    border-radius: 3px; padding: 6px 8px; font-size: 12px; line-height: 1.5; box-shadow: 0 1px 4px rgba(0,0,0,.2); white-space: nowrap; z-index: 2; }
+  #tip b { color: #26a; font-weight: 600; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="controls">
+    <div>
+      <label for="crit">Select Criteria:</label>
+      <select id="crit"></select>
+    </div>
+    <button id="reset" type="button">Reset view</button>
+    <span id="hint">Scroll or pinch to zoom, drag to pan, hover for details.</span>
+  </div>
+  <h1 id="title">Households with cars by Neighborhood in New York</h1>
+  <div id="row">
+    <div id="mapbox">
+      <svg id="map" viewBox="0 0 740 650"></svg>
+      <div id="tip"></div>
+      <div id="loading">Loading map…</div>
+    </div>
+    <svg id="legend" viewBox="0 0 62 650" preserveAspectRatio="xMinYMin meet"></svg>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var PALETTE = ["#eff3ff", "#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#084594"];
+  var NAN_COLOR = "gray";
+  var CRITERIA = [
+    { label: "Households with cars", key: "c", low: 0, high: 60, ticks: [0, 10, 20, 30, 40, 50, 60], fmt: String },
+    { label: "People driving to work", key: "d", low: 0, high: 60, ticks: [0, 10, 20, 30, 40, 50, 60], fmt: String },
+    { label: "Households living in poverty", key: "p", low: 0, high: 35, ticks: [0, 5, 10, 15, 20, 25, 30, 35], fmt: String },
+    { label: "Median Household Income", key: "i", low: 20000, high: 230000,
+      ticks: [50000, 100000, 150000, 200000], fmt: function (v) { return "$" + v / 1000 + "k"; } }
+  ];
+
+  var W = 740, H = 650, PAD = 0.05;
+  var svg = document.getElementById("map");
+  var legend = document.getElementById("legend");
+  var sel = document.getElementById("crit");
+  var tip = document.getElementById("tip");
+  var mapbox = document.getElementById("mapbox");
+  var NS = "http://www.w3.org/2000/svg";
+  var paths = [], feats = [];
+  var view = { x: 0, y: 0, w: W, h: H };
+
+  CRITERIA.forEach(function (c, i) {
+    var o = document.createElement("option"); o.value = i; o.textContent = c.label; sel.appendChild(o);
+  });
+
+  function colorFor(v, c) {
+    if (v === null || v === undefined) return NAN_COLOR;
+    var n = PALETTE.length;
+    var idx = Math.floor((v - c.low) / (c.high - c.low) * n);
+    return PALETTE[Math.max(0, Math.min(n - 1, idx))];
+  }
+
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function drawLegend(c) {
+    legend.innerHTML = "";
+    var top = 10, bot = H - 10, h = bot - top, n = PALETTE.length;
+    PALETTE.forEach(function (col, i) {
+      el("rect", { x: 0, width: 24, y: bot - (i + 1) * h / n, height: h / n + 0.5, fill: col }, legend);
+    });
+    c.ticks.forEach(function (t) {
+      var y = bot - (t - c.low) / (c.high - c.low) * h;
+      el("line", { x1: 19, x2: 24, y1: y, y2: y, stroke: "#fff" }, legend);
+      var tx = el("text", { x: 30, y: y + 4 }, legend);
+      tx.textContent = c.fmt(t);
+    });
+  }
+
+  function render() {
+    var c = CRITERIA[+sel.value];
+    document.getElementById("title").textContent = c.label + " by Neighborhood in New York";
+    for (var i = 0; i < paths.length; i++) paths[i].setAttribute("fill", colorFor(feats[i].properties[c.key], c));
+    drawLegend(c);
+  }
+
+  function fmtPct(v) { return v === null || v === undefined ? "N/A" : v.toFixed(1); }
+  function showTip(evt, p) {
+    tip.innerHTML =
+      "<b>Neighborhood:</b> " + (p.n || "N/A") +
+      "<br><b>% With cars:</b> " + fmtPct(p.c) +
+      "<br><b>% Driving to work:</b> " + fmtPct(p.d) +
+      "<br><b>% In poverty:</b> " + fmtPct(p.p) +
+      "<br><b>Median Household Income:</b> " + (p.i === null || p.i === undefined ? "N/A" : "$" + p.i.toLocaleString("en-US"));
+    tip.style.display = "block";
+    var r = mapbox.getBoundingClientRect();
+    var x = evt.clientX - r.left + 14, y = evt.clientY - r.top + 14;
+    if (x + tip.offsetWidth > r.width) x = evt.clientX - r.left - tip.offsetWidth - 14;
+    if (y + tip.offsetHeight > r.height) y = evt.clientY - r.top - tip.offsetHeight - 14;
+    tip.style.left = Math.max(0, x) + "px"; tip.style.top = Math.max(0, y) + "px";
+  }
+
+  // --- pan & zoom via viewBox ---
+  function applyView() { svg.setAttribute("viewBox", view.x + " " + view.y + " " + view.w + " " + view.h); }
+  function toSvg(clientX, clientY) {
+    var r = svg.getBoundingClientRect();
+    return { x: view.x + (clientX - r.left) / r.width * view.w, y: view.y + (clientY - r.top) / r.height * view.h };
+  }
+  function zoomAt(pt, k) {
+    var nw = Math.max(W / 40, Math.min(W, view.w * k)), f = nw / view.w;
+    view.x = pt.x - (pt.x - view.x) * f; view.y = pt.y - (pt.y - view.y) * f;
+    view.w = nw; view.h = nw * H / W; applyView();
+  }
+  svg.addEventListener("wheel", function (e) {
+    e.preventDefault(); tip.style.display = "none";
+    zoomAt(toSvg(e.clientX, e.clientY), Math.pow(1.0015, e.deltaY));
+  }, { passive: false });
+  var pointers = new Map(), drag = null, pinch = null;
+  svg.addEventListener("pointerdown", function (e) {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    svg.setPointerCapture(e.pointerId);
+    if (pointers.size === 1) { drag = { x: e.clientX, y: e.clientY }; svg.classList.add("dragging"); }
+    else if (pointers.size === 2) {
+      var p = Array.from(pointers.values()); drag = null;
+      pinch = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) };
+    }
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    var r = svg.getBoundingClientRect();
+    if (drag) {
+      view.x -= (e.clientX - drag.x) / r.width * view.w; view.y -= (e.clientY - drag.y) / r.height * view.h;
+      drag = { x: e.clientX, y: e.clientY }; tip.style.display = "none"; applyView();
+    } else if (pinch && pointers.size === 2) {
+      var p = Array.from(pointers.values()), d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      zoomAt(toSvg((p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2), pinch.d / d); pinch.d = d;
+    }
+  });
+  function endPointer(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size === 0) { drag = null; pinch = null; svg.classList.remove("dragging"); }
+  }
+  svg.addEventListener("pointerup", endPointer);
+  svg.addEventListener("pointercancel", endPointer);
+  svg.addEventListener("dblclick", function (e) { zoomAt(toSvg(e.clientX, e.clientY), 0.5); });
+  svg.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+  document.getElementById("reset").addEventListener("click", function () { view = { x: 0, y: 0, w: W, h: H }; applyView(); });
+  sel.addEventListener("change", render);
+
+  fetch("nyc_mapping_data.json").then(function (r) { return r.json(); }).then(function (data) {
+    // Simple equirectangular projection, scaled to fit.
+    var kx = Math.cos(40.7 * Math.PI / 180);
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    data.tracts.features.forEach(function (f) {
+      f.geometry.coordinates.forEach(function (poly) { poly[0].forEach(function (c) {
+        var x = c[0] * kx, y = -c[1];
+        if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }); });
+    });
+    var s = Math.min(W * (1 - 2 * PAD) / (maxX - minX), H * (1 - 2 * PAD) / (maxY - minY));
+    var ox = (W - (maxX - minX) * s) / 2, oy = (H - (maxY - minY) * s) / 2;
+    function pt(c) { return ((c[0] * kx - minX) * s + ox).toFixed(1) + "," + ((-c[1] - minY) * s + oy).toFixed(1); }
+    function ringD(r) { return "M" + r.map(pt).join("L") + "Z"; }
+
+    var gT = el("g", {}, svg), gS = el("g", {}, svg);
+    data.tracts.features.forEach(function (f) {
+      var d = f.geometry.coordinates.map(function (poly) { return poly.map(ringD).join(""); }).join("");
+      var p = el("path", { d: d, "class": "t", "fill-rule": "evenodd" }, gT);
+      p.addEventListener("mousemove", function (e) { if (!drag) showTip(e, f.properties); });
+      p.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+      paths.push(p); feats.push(f);
+    });
+    data.subway.features.forEach(function (f) {
+      el("path", { d: "M" + f.geometry.coordinates.map(pt).join("L"), "class": "s" }, gS);
+    });
+    document.getElementById("loading").remove();
+    render();
+  }).catch(function () {
+    document.getElementById("loading").textContent = "Could not load map data.";
+  });
+})();
+</script>
+</body>
+</html>
