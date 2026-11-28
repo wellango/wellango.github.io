@@ -18,8 +18,16 @@
   #map path.t { stroke: #000; stroke-width: 0.25; vector-effect: non-scaling-stroke; }
   #map path.t:hover { stroke-width: 1.5; }
   #map path.s { fill: none; stroke: red; stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
-  #legend { flex: 0 0 62px; }
-  #legend text { font-size: 11px; fill: var(--text); }
+  #legend { flex: 0 0 64px; position: relative; margin: 10px 0; }
+  #legend .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 22px; display: flex; flex-direction: column-reverse; }
+  #legend .bar div { flex: 1; }
+  #legend .tick { position: absolute; left: 18px; width: 5px; height: 1px; background: #fff; }
+  #legend .lab { position: absolute; left: 27px; font-size: 11px; line-height: 1; transform: translateY(-50%); white-space: nowrap; }
+  @media (max-width: 480px) {
+    select { min-width: 0; width: 100%; }
+    #controls > div:first-child { flex: 1 1 100%; }
+    #legend { flex-basis: 52px; }
+  }
   #controls { margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
   label { font-size: 14px; display: block; margin-bottom: 4px; }
   select { font-size: 14px; padding: 6px 8px; min-width: 260px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #222; }
@@ -48,7 +56,7 @@
       <div id="tip"></div>
       <div id="loading">Loading map…</div>
     </div>
-    <svg id="legend" viewBox="0 0 62 650" preserveAspectRatio="xMinYMin meet"></svg>
+    <div id="legend" aria-hidden="true"></div>
   </div>
 </div>
 <script>
@@ -93,18 +101,20 @@
   }
 
   function drawLegend(c) {
-    legend.innerHTML = "";
-    var top = 10, bot = H - 10, h = bot - top, n = PALETTE.length;
-    PALETTE.forEach(function (col, i) {
-      el("rect", { x: 0, width: 24, y: bot - (i + 1) * h / n, height: h / n + 0.5, fill: col }, legend);
-    });
+    var html = '<div class="bar">' + PALETTE.map(function (col) { return '<div style="background:' + col + '"></div>'; }).join("") + "</div>";
     c.ticks.forEach(function (t) {
-      var y = bot - (t - c.low) / (c.high - c.low) * h;
-      el("line", { x1: 19, x2: 24, y1: y, y2: y, stroke: "#fff" }, legend);
-      var tx = el("text", { x: 30, y: y + 4 }, legend);
-      tx.textContent = c.fmt(t);
+      var top = (100 - (t - c.low) / (c.high - c.low) * 100).toFixed(2) + "%";
+      html += '<div class="tick" style="top:' + top + '"></div><div class="lab" style="top:' + top + '">' + c.fmt(t) + "</div>";
     });
+    legend.innerHTML = html;
   }
+
+  // Tell the embedding page our height so the iframe can fit the content.
+  function reportHeight() {
+    if (window.parent !== window) window.parent.postMessage({ "embed-height": Math.ceil(document.getElementById("wrap").getBoundingClientRect().height) }, "*");
+  }
+  if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.getElementById("wrap"));
+  window.addEventListener("load", reportHeight);
 
   function render() {
     var c = CRITERIA[+sel.value];

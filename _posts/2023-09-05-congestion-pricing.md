@@ -45,7 +45,7 @@ Census Transportation Planning Products Program has [data](http://data5.ctpp.tra
 
 In 2016, 79% of New Jersey residents who commuted to Manhattan for work used public transportation, which was higher than the 75% reported in 2013. This increase is also corroborated from an [NYC Planning report](https://www.nyc.gov/assets/planning/download/pdf/planning-level/housing-economy/nyc-ins-and-out-of-commuting.pdf) showing that with the number of jobs increasing in Manhattan, a larger share of New Jersey residents are commuting by public transit to work. Looking at the share of public transit commute to Manhattan by county, we see every single county, except for Salem[^0], has the majority of its Manhattan bound workers use public transit for commuting.
 
-<iframe loading="lazy" title="New Jersey residents commuting by public transit to Manhattan" aria-label="Map" id="datawrapper-chart-xgsyy" src="https://datawrapper.dwcdn.net/xgsyy/4/" scrolling="no" frameborder="0" style="border: none;" width="600" height="828" data-external="1"></iframe>
+<iframe loading="lazy" title="New Jersey residents commuting by public transit to Manhattan" aria-label="Map" id="datawrapper-chart-xgsyy" src="https://datawrapper.dwcdn.net/xgsyy/4/" scrolling="no" frameborder="0" style="border: none; width: 100%; max-width: 600px;" width="600" height="828" data-external="1"></iframe>
 
 Since it's easier to get to the CBD than other parts of Manhattan from New Jersey[^3], I estimate that the fraction of New Jersey residents who used public transit to commute to the CBD would have been higher than 79% in 2019. Data from [NYMTC](https://www.nymtc.org/en-us/Data-and-Modeling/Transportation-Data-and-Statistics/Publications/Hub-Bound-Travel) shows 82% of people entered the CBD from the New Jersey side[^4] using public transportation in 2019. So, this adds further strength to my estimate.
 
@@ -68,7 +68,7 @@ If I were to ask about the transit agency that faced budget cuts from the state 
 The lawsuit is likely a move by New Jersey to secure a portion of the congestion pricing revenue. Governor Murphy hints at this in concluding his response to Krugman:
 > If New York officials had meaningfully engaged us as partners in developing this plan, which has significant impacts outside of New York, we would be in a completely different position today. Without a seat at the table, we were left with no choice but to file a lawsuit.
 
-<iframe loading="lazy" title="Where do commuters to Manhattan's Central Business District live?" aria-label="Map" id="datawrapper-chart-J60bH" src="https://datawrapper.dwcdn.net/J60bH/2/" scrolling="no" frameborder="0" style="border: none;" width="600" height="692" data-external="1"></iframe>
+<iframe loading="lazy" title="Where do commuters to Manhattan's Central Business District live?" aria-label="Map" id="datawrapper-chart-J60bH" src="https://datawrapper.dwcdn.net/J60bH/2/" scrolling="no" frameborder="0" style="border: none; width: 100%; max-width: 600px;" width="600" height="692" data-external="1"></iframe>
 
 In 2019, less than 20% of the people working in the CBD resided outside of New York state, with approximately 14% living in New Jersey. Looking at it another way, of all the cars, taxis and trucks [entering the CBD](https://www.nymtc.org/Portals/0/Pdf/Hub%20Bound/2019%20Hub%20Bound/DM_TDS_Hub_Bound_Travel_2019.pdf), 12% of them did so from New Jersey[^4]. So, congestion pricing is not targeted _exclusively_ at New Jersey residents.
 

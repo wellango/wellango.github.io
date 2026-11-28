@@ -41,7 +41,9 @@ Using the FAA database, I compiled a list of helicopters and filtered it to incl
 
 Here is a chart on one of the busiest days in the data, October 1st, 2021, where the different lines are different helicopters (the chart is interactive and can be zoomed in and out):
 
-<iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_all_2021_10_01.html" title="Helicopters over Manhattan" width="950" height="680" style="border: none;"></iframe> 
+<div class="wide-embed" data-max-width="950">
+  <iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_all_2021_10_01.html" title="Helicopters over Manhattan" width="100%" height="680"></iframe>
+</div> 
 
 While I tried to gauge the frequency of helicopter trips over Manhattan using the available data, the analysis lacked significance because of the limited temporal scope of the data. As a single day’s worth of data is not representative of what happened over the whole month.
 
@@ -50,9 +52,9 @@ Since showing all the helicopters over the Manhattan airspace leads to a clutter
 Here are gifs showing FlyNYON helicopter trajectories on the first day of each month from 2021 to 2023.
 
 <p float="left">
-  <img src="/images/helicopters-in-nyc/flynyon_2021_full_gif.gif" width="75%" height="75%"/>
-  <img src="/images/helicopters-in-nyc/flynyon_2022_full_gif.gif" width="75%" height="75%"/>
-  <img src="/images/helicopters-in-nyc/flynyon_2023_full_gif.gif" width="75%" height="75%"/>
+  <img src="/images/helicopters-in-nyc/flynyon_2021_full_gif.gif" width="100%" style="max-width: 580px;" alt="FlyNYON helicopter trajectories"/>
+  <img src="/images/helicopters-in-nyc/flynyon_2022_full_gif.gif" width="100%" style="max-width: 580px;" alt="FlyNYON helicopter trajectories"/>
+  <img src="/images/helicopters-in-nyc/flynyon_2023_full_gif.gif" width="100%" style="max-width: 580px;" alt="FlyNYON helicopter trajectories"/>
 </p>
 
 After analyzing the helicopter paths from the past three years, I noticed two interesting changes.
@@ -61,33 +63,25 @@ After analyzing the helicopter paths from the past three years, I noticed two in
 
 In April 2022, FlyNYON helicopters departing from Linden had largely stopped flying over the Newport neighborhood in Jersey City. Instead they now fly slightly North over The Heights neighborhood.
 
-<div style="width:985px;">
-  <div style="float:left;">
-    <iframe loading="lazy" width="490px" height="680px" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_4_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
-  </div>
-  <div style="float:right;">
-<iframe loading="lazy" width="490px" height="680px" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_5_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
-  </div>
-  <div style="clear:both;"></div>
+<div class="wide-embed side-by-side" style="--item-min: 400px;">
+  <div><iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_4_01_legend.html" title="Helicopter routes on 4/1/2022" width="100%" height="680"></iframe></div>
+  <div><iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_5_01_legend.html" title="Helicopter routes on 5/1/2022" width="100%" height="680"></iframe></div>
 </div>
 
 **Route change in Upper West Side and Upper East Side**
 
 Since November 2022, Central park helicopter tours have changed their route. After circling Central Park, the tours now turn back to the Upper West Side (UWS) instead of proceeding to the Upper East Side (UES) and crossing over to the East River.
 
-<div style="width:985px;">
-  <div style="float:left;">
-    <iframe loading="lazy" width="490px" height="680px" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_9_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
-  </div>
-  <div style="float:right;">
-<iframe loading="lazy" width="490px" height="680px" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_11_01_legend.html" scrolling="no" frameborder="0" allowfullscreen></iframe>
-  </div>
-  <div style="clear:both;"></div>
+<div class="wide-embed side-by-side" style="--item-min: 400px;">
+  <div><iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_9_01_legend.html" title="Helicopter routes on 9/1/2022" width="100%" height="680"></iframe></div>
+  <div><iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_all_2022_11_01_legend.html" title="Helicopter routes on 11/1/2022" width="100%" height="680"></iframe></div>
 </div>
 
 These routes appear to be long-lasting, as evidence by the FlyNYON helicopter trajectories on Dec 1st of 2023:
 
-<iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_nyon_2023_12_01.html" title="Helicopters over Manhattan" width="950" height="680" style="border: none;"></iframe> 
+<div class="wide-embed" data-max-width="950">
+  <iframe loading="lazy" src="/images/helicopters-in-nyc/mapbox_trace_nyon_2023_12_01.html" title="Helicopters over Manhattan" width="100%" height="680"></iframe>
+</div> 
 
 Since this route causes each helicopter to go over UWS twice per trip, this could lead to doubling of helicopter noise complaints. We can see this in the 311 complaints data where the number of complaints from the Upper West Side has more than doubled in 2023 compared to 2022.
 

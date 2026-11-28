@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Embeds (iframes, side-by-side figures) - responsive on phones
+   ========================================================================== */
+
+.page__content iframe {
+  display: block;
+  max-width: 100%;
+  border: none;
+}
+
+/* A figure or embed that may extend into the right margin on wide screens.
+   Width is set by assets/js/embeds.js; without JS it simply fits the column. */
+.wide-embed {
+  width: 100%;
+  margin-bottom: 1em;
+
+  > iframe { width: 100%; }
+}
+
+/* Two (or more) items next to each other that stack on narrow screens. */
+.side-by-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-bottom: 1em;
+
+  > * {
+    flex: 1 1 var(--item-min, 280px);
+    min-width: 0;
+  }
+
+  img, iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  iframe { height: 680px; }
+}

@@ -31,14 +31,14 @@ Across the five boroughs, 55% of households do not own a car and only 22% of peo
 
 The large majority share of those commuting by transit or walking is not a statistical artifact -- it is the norm in every borough except Staten Island. This might not surprise anyone who has lived in New York City, but it is useful to see the data.
 
-<p float="left">
-  <img src="/images/cars_in_nyc/car-ownership.png" width="49%" />
-  <img src="/images/cars_in_nyc/transit-commute.png" width="49%" /> 
-</p>
+<div class="side-by-side">
+  <img src="/images/cars_in_nyc/car-ownership.png" alt="Share of households owning cars, by borough" />
+  <img src="/images/cars_in_nyc/transit-commute.png" alt="Share of commute by transit or walking, by borough" />
+</div>
 
 To get a granular view of the data, I visualize car ownership, and other tract-level statistics, on a map of New York City overlayed with subway lines: 
 
-<iframe src="/assets/cars_in_nyc/nyc_mapping.html" title="Car ownership in NYC" width="100%" height="775" style="border: none; max-width: 950px;" loading="lazy"></iframe>
+<iframe src="/assets/cars_in_nyc/nyc_mapping.html" title="Car ownership in NYC" width="100%" height="775" loading="lazy"></iframe>
 
 From the above map, it is evident that the residents of East Bronx, South Brooklyn, Eastern Queens, Most of Staten Island, and Upper East Side
 have an *above-average* share of car ownership, compared to the city or their borough. While some of these neighborhoods are transit deserts, others most certainly are not (hi, Upper East Side!). This leads to the next question:
