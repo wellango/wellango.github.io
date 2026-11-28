@@ -9,11 +9,7 @@ tags:
   - New York City
   - Transit
   - Cars
-head_extra:
-  - <meta name="twitter:card" content="summary_large_image">
-  - <meta name="twitter:title" content="Who owns a car in New York City?">
-  - <meta name="twitter:image:src" content="https://wellango.github.io/images/cars_in_nyc/nyc-car-ownership-map.png">
-  - <meta property="og:image" content="https://wellango.github.io/images/cars_in_nyc/nyc-car-ownership-map.png">
+image: /images/cars_in_nyc/nyc-car-ownership-map.png
 ---
 
 **TL;DR:** Most New Yorkers do not own cars, much less drive to work. And the households that do own cars earn a significantly higher income than the ones that don't. Making it easier to drive, at the expense of transit improvements, does not help the vast majority of New Yorkers and especially not the least affluent.
